@@ -354,6 +354,15 @@ point becomes 25, that is, on the header zero point, magnitude = 25 − 2.5 log1
      (no data) was set in 0.1.0 but not in 0.1.1; in 7 of them the fitted position lies on pixels without data and
      the value is meaningless (as large as −2.4 × 10⁷), and they carry bit 16. Which version is closer to the true
      fluxes is not known.
+- **Crowded fields: fluxes next to pixels left out of the fit (found after release).** Where more than 32 other
+  fitted sources lie within 55 pixels in x and y, a source whose PSF stamp touches pixels left out of the fit
+  (coverage edges, saturated or masked pixels), and its neighbours, can get a flux off by tens to thousands of
+  times its reported error while `fit_is_reliable` is `True` and `FLAGS_{b}_fit` is 0. Problem 4 above is most
+  likely one sign of this. Who is affected and how to avoid it:
+  [issue #1](https://github.com/seoldh99/uniphot/issues/1). A fix is planned for a later version.
+- **Other problems found after release.** See the GitHub issues: [#2](https://github.com/seoldh99/uniphot/issues/2) `GAIA_SOURCE_ID`
+  and other integer columns of your list can be written as floats and lose digits; [#3](https://github.com/seoldh99/uniphot/issues/3)
+  py7DT coadds: the gain of some bands is read as 150 × EGAIN, and filled saturated cores are fitted as data.
 - **No validated comparison with other tools yet.** uniphot has been compared with other photometry tools only in
   development tests. No validated comparison on the same data has been completed, and no claim is made here about
   the accuracy or speed of uniphot relative to other tools.
