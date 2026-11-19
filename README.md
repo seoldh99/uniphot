@@ -362,7 +362,9 @@ point becomes 25, that is, on the header zero point, magnitude = 25 − 2.5 log1
   [issue #1](https://github.com/seoldh99/uniphot/issues/1). A fix is planned for a later version.
 - **Other problems found after release.** See the GitHub issues: [#2](https://github.com/seoldh99/uniphot/issues/2) `GAIA_SOURCE_ID`
   and other integer columns of your list can be written as floats and lose digits; [#3](https://github.com/seoldh99/uniphot/issues/3)
-  py7DT coadds: the gain of some bands is read as 150 × EGAIN, and filled saturated cores are fitted as data.
+  py7DT coadds: the gain of some bands is read as 150 × EGAIN, and filled saturated cores are fitted as data;
+  [#5](https://github.com/seoldh99/uniphot/issues/5) with relative paths in the image list, a run started outside the folder of the
+  configuration file can drop the source Poisson term from the total errors (`RUN_STATUS.json` still says `"ok"`).
 - **No validated comparison with other tools yet.** uniphot has been compared with other photometry tools only in
   development tests. No validated comparison on the same data has been completed, and no claim is made here about
   the accuracy or speed of uniphot relative to other tools.
